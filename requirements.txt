@@ -1,0 +1,11 @@
+
+flask
+flask-bcrypt
+flask-sqlalchemy
+python-dotenv
+pandas
+scikit-learn
+imbalanced-learn
+joblib
+matplotlib
+flask-wtf

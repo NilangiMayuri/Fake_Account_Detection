@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Account Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Fake Account Detection System</h1>
+        <div class="auth-buttons">
+            <span>Welcome, {{ session.username }}!</span>
+            <a href="/logout" class="btn">Logout</a>
+        </div>
+    </header>
+    
+    <main>
+        <section class="form-section">
+            <h2>Account Analysis Dashboard</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #7f8c8d;">Enter the account details below to analyze its authenticity using our advanced machine learning model.</p>
+            <form action="/predict" method="post">
+                {{ form.hidden_tag() }}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="platform">Platform:</label>
+                        <select id="platform" name="platform" required>
+                            <option value="Twitter">Twitter</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="Facebook">Facebook</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="has_profile_pic">Has Profile Picture:</label>
+                        <select id="has_profile_pic" name="has_profile_pic" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bio_length">Bio Length:</label>
+                        <input type="number" id="bio_length" name="bio_length" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="followers">Followers:</label>
+                        <input type="number" id="followers" name="followers" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="following">Following:</label>
+                        <input type="number" id="following" name="following" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="account_age_days">Account Age (Days):</label>
+                        <input type="number" id="account_age_days" name="account_age_days" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="posts">Total Posts:</label>
+                        <input type="number" id="posts" name="posts" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="posts_per_day">Posts per Day:</label>
+                        <input type="number" step="0.01" id="posts_per_day" name="posts_per_day" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="verified">Verified Account:</label>
+                        <select id="verified" name="verified" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Analyze Account</button>
+            </form>
+            
+            {% if prediction_text %}
+                <div class="result">
+                    <h3>Prediction Result: {{ prediction_text }}</h3>
+                    {% if confidence_text %}<p>{{ confidence_text }}</p>{% endif %}
+                    {% if explanation_text %}<p>{{ explanation_text }}</p>{% endif %}
+                </div>
+            {% endif %}
+            
+            <a href="/results" class="btn">View Model Comparison</a>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Fake Account Detection. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Results - Fake Account Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Fake Account Detection System</h1>
+        <div class="auth-buttons">
+            <span>Welcome, {{ session.username }}!</span>
+            <a href="/logout" class="btn">Logout</a>
+        </div>
+    </header>
+    
+    <main>
+        <section class="form-section">
+            <h2>Model Performance Analytics</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #7f8c8d;">Comprehensive analysis of our machine learning models' accuracy across different algorithms.</p>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <img src="{{ url_for('static', filename='model_comparison.png') }}" width="800" alt="Model Comparison Chart" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
+            </div>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <img src="{{ url_for('static', filename='confusion_matrix.png') }}" width="600" alt="Confusion Matrix" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
+            </div>
+            <div style="text-align: center;">
+                <a href="/" class="btn">Back to Analysis</a>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Fake Account Detection. All rights reserved.</p>
+    </footer>
+</body>
+</html>
